@@ -129,11 +129,11 @@
 
             if (level === 5) {
                 document.getElementById('charTitle').textContent = "Äventyrare";
-            } if (level === 10) {
+            } else if (level === 10 && legBtn != disabled) {
                 document.getElementById('charTitle').textContent = "Assasin";
-            } if (level === 15) {
+            } else if (level === 15 && legBtn != disabled) {
                 document.getElementById('charTitle').textContent = "Riddare";
-            } if (level === 20) {
+            } else if (level === 20 && legBtn != disabled) {
                 document.getElementById('charTitle').textContent = "Drakdräpare";
             }
         }
@@ -175,7 +175,7 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
-            if (charLevel >= 10 && charGold >= 300) {
+            if (level >= 10 && guld >= 300) {
                 level = level * 2
                 guld = guld + 200
                 document.getElementById('gameTitle').style.color = "#f1c40f"
@@ -190,9 +190,9 @@
                 let saknadGuld = Math.max(0, 300 - guld)
                 if (saknadLevel > 0 && saknadGuld > 0) {
                     document.getElementById('statusMsg').textContent = "Du har inte möt kraven, du saknar " + saknadLevel + " levels och " + saknadGuld + " guld för att kunna bli legend."
-                } if (saknadLevel == 0) {
+                } else if (saknadLevel == 0) {
                     document.getElementById('statusMsg').textContent = "Du har inte möt kraven, du saknar " + saknadGuld + " guld för att kunna bli legend."
-                } if (saknadGuld == 0) {
+                } else if (saknadGuld == 0) {
                     document.getElementById('statusMsg').textContent = "Du har inte möt kraven, du saknar " + saknadLevel + " levels" + " för att kunna bli legend."
                 }
             }
