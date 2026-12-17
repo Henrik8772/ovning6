@@ -68,9 +68,50 @@
 
         /* CSS-klass som ska aktiveras via JS i Uppgift 3 */
         .legendary {
-            border-color: #f1c40f;
+            border: 3px solid #f1c40f;
             box-shadow: 0 0 20px #f1c40f;
             background: #1b1b3a;
+        }
+
+
+        .lvl-10 {
+            border-color: #3B3E42;
+        }
+
+        .lvl-20 {
+            border-color: #7A8087;
+        }
+
+        .lvl-30 {
+            border-color: #6E472B;
+        }
+
+        .lvl-40 {
+            border-color: #B87333;
+        }
+
+        .lvl-50 {
+            border-color: #9FA8B2;
+        }
+
+        .lvl-60 {
+            border-color: #D6DEE6;
+        }
+
+        .lvl-70 {
+            border-color: gold;
+        }
+
+        .lvl-80 {
+            border-color: #EEF4F8;
+        }
+
+        .lvl-90 {
+            border-color: #CDE7F7;
+        }
+
+        .lvl-100 {
+            border-color: #14131A;
         }
     </style>
 </head>
@@ -94,7 +135,7 @@
             <button onclick="buySword()" id="shopBtn">2. Köp
                 Magiskt Svärd (-50
                 Guld)</button>
-            <button onclick="makeLegendary()" id="legBtn">3. Bli Legend (Guldram)</button>
+            <button onclick="limitBreak()" id="limBtn">3. LIMITBREAK</button>
             <button onclick="changeName()">4. Bytt namn</button>
         </div>
     </div>
@@ -102,8 +143,10 @@
     <script>
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
+        let maxLevel = 100;
         let guld = 100;
         let harSvard = false;
+        let levelCap = true;
 
         // -------------------------------------------------------------
         // UPPGIFT 1: Funktionen levelUp()
@@ -122,19 +165,54 @@
                 guld = guld + 25
             }
 
-            level = level + 1
-            document.getElementById('charLevel').textContent = level;
-            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level! ...Vänta DU FICK " + fickGuld + " GULD OCKSÅ WOHOOOO!!!!!";
-            document.getElementById('charGold').textContent = guld;
+            if (levelCap === true) {
+                let maxLevel = 100;
+            } else if (levelCap === false) {
+                let maxLevel = Infinity;
+            }
 
-            if (level === 5) {
-                document.getElementById('charTitle').textContent = "Äventyrare";
-            } else if (level === 10 && legBtn != disabled) {
-                document.getElementById('charTitle').textContent = "Assasin";
-            } else if (level === 15 && legBtn != disabled) {
-                document.getElementById('charTitle').textContent = "Riddare";
-            } else if (level === 20 && legBtn != disabled) {
-                document.getElementById('charTitle').textContent = "Drakdräpare";
+            if (maxLevel == 100 && level != 100) {
+                level = level + 1
+                document.getElementById('charLevel').textContent = level;
+                document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level! ...Vänta DU FICK " + fickGuld + " GULD OCKSÅ WOHOOOO!!!!!";
+                document.getElementById('charGold').textContent = guld;
+            } else if (level === maxLevel) {
+                document.getElementById('charLevel').textContent = level;
+                document.getElementById('statusMsg').textContent = "Grattis! Du fick " + fickGuld + " guld wohoooo!!!!!";
+                document.getElementById('charGold').textContent = guld;
+            }
+
+
+            if (level === 10) {
+                document.getElementById('charTitle').textContent = "G-rank"; document.getElementById('charTitle').style.color = "#3B3E42";
+                document.getElementById('characterCard').classList.add("lvl-10");
+            } else if (level === 20) {
+                document.getElementById('charTitle').textContent = "F-rank"; document.getElementById('charTitle').style.color = "#7A8087";
+                document.getElementById('characterCard').classList.add("lvl-20");
+            } else if (level === 30) {
+                document.getElementById('charTitle').textContent = "E-rank"; document.getElementById('charTitle').style.color = "#6E472B";
+                document.getElementById('characterCard').classList.add("lvl-30");
+            } else if (level === 40) {
+                document.getElementById('charTitle').textContent = "D-rank"; document.getElementById('charTitle').style.color = "#B87333";
+                document.getElementById('characterCard').classList.add("lvl-40");
+            } else if (level === 50) {
+                document.getElementById('charTitle').textContent = "C-rank"; document.getElementById('charTitle').style.color = "#9FA8B2";
+                document.getElementById('characterCard').classList.add("lvl-50");
+            } else if (level === 60) {
+                document.getElementById('charTitle').textContent = "B-rank"; document.getElementById('charTitle').style.color = "#D6DEE6";
+                document.getElementById('characterCard').classList.add("lvl-60");
+            } else if (level === 70) {
+                document.getElementById('charTitle').textContent = "A-rank"; document.getElementById('charTitle').style.color = "#gold";
+                document.getElementById('characterCard').classList.add("lvl-70");
+            } else if (level === 80) {
+                document.getElementById('charTitle').textContent = "S-rank"; document.getElementById('charTitle').style.color = "#EEF4F8";
+                document.getElementById('characterCard').classList.add("lvl-80");
+            } else if (level === 90) {
+                document.getElementById('charTitle').textContent = "SS-rank"; document.getElementById('charTitle').style.color = "#CDE7F7";
+                document.getElementById('characterCard').classList.add("lvl-90");
+            } else if (level === 100) {
+                document.getElementById('charTitle').textContent = "SSS-rank"; document.getElementById('charTitle').style.color = "#14131A";
+                document.getElementById('characterCard').classList.add("lvl-100");
             }
         }
 
@@ -173,20 +251,49 @@
         //    så att kortet stylas enligt enligt style sheet. Du hittar rätt class i <style> i <head>
         // 5. Ändra textContent på 'statusMsg' till "Du har nått legendarisk status!".
         // -------------------------------------------------------------
-        function makeLegendary() {
+        let nationalRunning = false;
+
+        function startNationalEffect() {
+            if (nationalRunning) return;
+            nationalRunning = true
+
+            const card = document.getElementById('characterCard');
+            const gameTitle = document.getElementById('gameTitle');
+            const charTitle = document.getElementById('charTitle');
+            let hue = 0;
+
+            function animate() {
+                hue = (hue + 2) % 360;
+                const rainbowColor = `hsl(${hue}, 95%, 55%)`;
+
+                card.style.borderColor = rainbowColor;
+                card.style.boxShadow = `0 0 25px ${rainbowColor}`;
+                gameTitle.style.color = rainbowColor;
+                charTitle.style.color = rainbowColor;
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function limitBreak() {
             // Skriv din kod här:
-            if (level >= 10 && guld >= 300) {
+            if (level === 100 && guld >= 300) {
                 level = level * 2
                 guld = guld + 200
+                levelCap = false;
                 document.getElementById('gameTitle').style.color = "#f1c40f"
-                document.getElementById('charTitle').textContent = "Legendarisk Mästare"; document.getElementById('charTitle').style.color = "#f1c40f";
+                document.getElementById('charTitle').textContent = "National-rank"; document.getElementById('charTitle').style.color = "#f1c40f";
                 document.getElementById('characterCard').classList.add("legendary")
-                document.getElementById('statusMsg').textContent = "Du har nått legendarisk status! .....Vänta DU FICK 200 GULD OCH DIN LEVEL BLEV DUBBLAD";
+                document.getElementById('statusMsg').textContent = "Du har nått National Rank! .....Vänta DU FICK 200 GULD OCH DIN LEVEL BLEV DUBBLAD! ....lvl cap är borta.";
                 document.getElementById('charGold').textContent = guld;
                 document.getElementById('charLevel').textContent = level;
-                document.getElementById('legBtn').disabled = true;
+                document.getElementById('limBtn').disabled = true;
+
+                startNationalEffect();
+
             } else {
-                let saknadLevel = Math.max(0, 10 - level)
+                let saknadLevel = Math.max(0, 100 - level)
                 let saknadGuld = Math.max(0, 300 - guld)
                 if (saknadLevel > 0 && saknadGuld > 0) {
                     document.getElementById('statusMsg').textContent = "Du har inte möt kraven, du saknar " + saknadLevel + " levels och " + saknadGuld + " guld för att kunna bli legend."
