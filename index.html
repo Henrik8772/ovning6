@@ -131,7 +131,7 @@
         <p id="statusMsg">Klicka på knapparna för att spela!</p>
 
         <div class="btn-grid">
-            <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
+            <button onclick="levelUp()" id="lvlUpBtn">1. Gå upp i Level (+1 Level)</button>
             <button onclick="buySword()" id="shopBtn">2. Köp
                 Magiskt Svärd (-50
                 Guld)</button>
@@ -283,7 +283,7 @@
                 guld = guld + 200
                 levelCap = false;
                 document.getElementById('gameTitle').style.color = "#f1c40f"
-                document.getElementById('charTitle').textContent = "National-rank"; document.getElementById('charTitle').style.color = "#f1c40f";
+                document.getElementById('charTitle').textContent = "National-rank";
                 document.getElementById('characterCard').classList.add("legendary")
                 document.getElementById('statusMsg').textContent = "Du har nått National Rank! .....Vänta DU FICK 200 GULD OCH DIN LEVEL BLEV DUBBLAD! ....lvl cap är borta.";
                 document.getElementById('charGold').textContent = guld;
